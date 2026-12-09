@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>婚禮場地場勘與備婚筆記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF9',
+              100: '#F9F4EF',
+              200: '#F2E8DF',
+            },
+            morandi: {
+              pink: '#D8A7A7',
+              pinkDark: '#BE8484',
+              pinkLight: '#F6ECEC',
+              rose: '#C98A8A',
+            },
+            warmgold: {
+              DEFAULT: '#C5A065',
+              light: '#F4ECE0',
+              dark: '#9E7B43',
+            },
+            ink: {
+              main: '#4A423E',
+              sub: '#7D726C',
+              muted: '#A69B95',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F9F4EF;
+      color: #4A423E;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* Fallback styles when offline or CDN blocked */
+    *, *::before, *::after { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; border-color: #F2E8DF; }
+    .bg-white { background-color: #FFFFFF; }
+    .bg-cream-50 { background-color: #FDFBF9; }
+    .bg-cream-100 { background-color: #F9F4EF; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .font-bold { font-weight: 700; }
+    .w-full { width: 100%; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F4EF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFD3C8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A065;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #1F2937 !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #E5E7EB !important;
+        margin-bottom: 12px !important;
+      }
+      textarea, input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        resize: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-morandi-pinkLight selection:text-morandi-pinkDark">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-morandi-pinkLight border border-morandi-pink/40 flex items-center justify-center text-morandi-pinkDark shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="serif-title text-lg sm:text-xl font-bold tracking-wide text-ink-main">婚禮場地場勘與備婚筆記</h1>
+          <p class="text-xs text-ink-sub hidden sm:block">戶外證婚重點檢核・多專案方案比較・2027–2028 宜嫁娶吉日</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="saveStatus" class="text-xs text-ink-muted mr-1 flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block animate-pulse"></span> 雲端連線中...
+        </span>
+        <button onclick="openCompareModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-morandi-pinkLight hover:bg-morandi-pink/25 text-morandi-pinkDark border border-morandi-pink/40 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+          專案總覽比較
+        </button>
+        <button onclick="exportData()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-cream-100 text-ink-main border border-cream-200 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5 text-warmgold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          匯出備份
+        </button>
+        <label class="px-3 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-cream-100 text-ink-main border border-cream-200 transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-morandi-pinkDark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+          匯入備份
+          <input type="file" id="importInput" accept=".json" class="hidden" onchange="importData(event)" />
+        </label>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-warmgold hover:bg-warmgold-dark text-white transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          列印 / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+    <!-- Section 1: Auspicious Dates (宜嫁娶吉日) -->
+    <section class="bg-cream-50 rounded-2xl border border-cream-200 shadow-sm overflow-hidden print-card">
+      <div class="px-5 py-4 bg-gradient-to-r from-morandi-pinkLight/70 via-cream-50 to-warmgold-light/50 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-warmgold text-white tracking-wider">農民曆宜嫁娶</span>
+          <h2 class="serif-title text-base sm:text-lg font-bold text-ink-main">2027/10–12 &amp; 2028/3–4 婚禮吉日管理</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="toggleAddDateForm()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-morandi-pinkDark hover:bg-morandi-rose text-white shadow-sm transition flex items-center gap-1">
+            <span>+ 新增吉日</span>
+          </button>
+          <button onclick="resetDefaultDates()" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/80 hover:bg-white text-ink-sub border border-cream-200 transition" title="重設為預設吉日清單">
+            重設預設
+          </button>
+          <label class="inline-flex items-center gap-1.5 text-xs text-ink-main cursor-pointer select-none bg-white/80 px-2.5 py-1 rounded-lg border border-cream-200">
+            <input type="checkbox" id="weekendOnlyToggle" onchange="renderDates()" class="rounded text-morandi-pinkDark focus:ring-morandi-pink" />
+            <span>僅顯示週末假日 (六/日)</span>
+          </label>
+          <button onclick="toggleDateSection()" id="toggleDateBtn" class="text-xs text-ink-sub hover:text-ink-main underline ml-1">收合</button>
+        </div>
+      </div>
+
+      <div id="dateSectionBody" class="p-5 space-y-4">
+        <!-- Add New Date Form (Collapsible) -->
+        <div id="addDateFormBar" class="hidden bg-white rounded-xl p-3.5 border border-morandi-pink/50 shadow-sm no-print">
+          <div class="flex flex-wrap items-end gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-ink-sub mb-1">選擇日期 *</label>
+              <input type="date" id="newDateInput" value="2027-10-30" class="text-xs px-3 py-1.5 rounded-lg bg-cream-50 border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+            </div>
+            <div class="flex-1 min-w-[160px]">
+              <label class="block text-[11px] font-semibold text-ink-sub mb-1">備註標籤（選填，如：宜嫁娶、訂結婚同天）</label>
+              <input type="text" id="newDateNoteInput" onkeydown="if(event.key==='Enter'){event.preventDefault();submitNewDate();}" placeholder="留空則自動判斷週末好日/平日檔期" class="w-full text-xs px-3 py-1.5 rounded-lg bg-cream-50 border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs text-ink-main cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-warmgold-light/60 border border-warmgold/40">
+              <input type="checkbox" id="newDateAuspiciousCheck" class="rounded text-warmgold focus:ring-warmgold" />
+              <span>標記為「宜嫁娶」</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="submitNewDate()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-morandi-pinkDark hover:bg-morandi-rose text-white transition">確認新增</button>
+              <button type="button" onclick="toggleAddDateForm(false)" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-cream-100 hover:bg-cream-200 text-ink-sub transition">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorited Dates Summary -->
+        <div class="bg-cream-100/80 rounded-xl p-3.5 border border-cream-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold text-morandi-pinkDark flex items-center gap-1">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              心儀首選檔期：
+            </span>
+            <div id="favDatesList" class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-ink-muted">點擊下方日期卡片即可加入收藏</span>
+            </div>
+          </div>
+          <span class="text-[11px] text-ink-sub">※ 點擊卡片收藏首選；右上可新增、編輯備註或刪除日期</span>
+        </div>
+
+        <!-- Month Filter Tabs -->
+        <div class="flex flex-wrap gap-1.5 no-print" id="monthTabs">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Dates Grid -->
+        <div id="datesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Venue Selector & Basic Info -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2 flex-wrap" id="venueTabsContainer">
+          <!-- Venue Tabs Rendered by JS -->
+        </div>
+        <button onclick="addNewVenue()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-morandi-pinkDark hover:bg-morandi-rose text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          新增比較場地
+        </button>
+      </div>
+
+      <!-- Active Venue Card -->
+      <div id="activeVenueContainer" class="bg-cream-50 rounded-2xl border border-cream-200 shadow-sm p-5 sm:p-6 space-y-6 print-card">
+        <!-- Venue Header Info -->
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-cream-200">
+          <div class="flex-1 space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <input type="text" id="venueNameInput" oninput="updateVenueMeta('name', this.value)" placeholder="輸入飯店或婚宴會館名稱（例如：台北寒舍艾美酒店）" class="serif-title text-xl sm:text-2xl font-bold text-ink-main bg-transparent border-b-2 border-transparent focus:border-morandi-pink focus:outline-none w-full sm:w-auto flex-1 min-w-[240px]" />
+              <div class="flex items-center gap-1 no-print" title="場地綜合心動評分">
+                <span class="text-xs text-ink-sub mr-1">心動指數：</span>
+                <div id="venueRatingStars" class="flex items-center gap-0.5"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-medium text-ink-sub mb-1">廳別名稱</label>
+                <input type="text" id="venueHallInput" oninput="updateVenueMeta('hall', this.value)" placeholder="如：3F 翡翠廳 + 戶外露台" class="w-full text-xs px-3 py-2 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-ink-sub mb-1">場勘日期 / 業務窗口</label>
+                <input type="text" id="venueContactInput" oninput="updateVenueMeta('contact', this.value)" placeholder="如：12/15 陳小姐 0912-345-678" class="w-full text-xs px-3 py-2 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-ink-sub mb-1">預估桌數 / 容納上限</label>
+                <input type="text" id="venueCapacityInput" oninput="updateVenueMeta('capacity', this.value)" placeholder="如：保證20桌 / 最多25桌" class="w-full text-xs px-3 py-2 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-ink-sub mb-1">詢問檔期狀態</label>
+                <input type="text" id="venueDateStatusInput" oninput="updateVenueMeta('dateStatus', this.value)" placeholder="如：2028/03/11 午宴已保留" class="w-full text-xs px-3 py-2 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 self-end md:self-start no-print">
+            <button onclick="deleteCurrentVenue()" id="deleteVenueBtn" class="px-2.5 py-1.5 text-xs text-rose-500 hover:bg-rose-50 rounded-lg border border-rose-200 transition flex items-center gap-1" title="刪除此場地">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              刪除場地
+            </button>
+          </div>
+        </div>
+
+        <!-- NEW FEATURE: Multi-Package Management Section -->
+        <div class="bg-gradient-to-br from-warmgold-light/40 via-cream-100/60 to-morandi-pinkLight/30 rounded-2xl border border-warmgold/35 p-4 sm:p-5 space-y-4 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-warmgold text-white flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </span>
+              <div>
+                <h3 class="serif-title text-base font-bold text-ink-main">飯店專案內容與報價方案</h3>
+                <p class="text-[11px] text-ink-sub">支援新增多組婚宴專案（如午宴/晚宴/戶外包套）、編輯名稱或刪除，並可自由維護包含項目標籤</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <button onclick="addNewPackage()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-warmgold hover:bg-warmgold-dark text-white shadow-sm transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                新增專案方案
+              </button>
+            </div>
+          </div>
+
+          <!-- Package Cards List -->
+          <div id="packagesListContainer" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Progress & Filter Bar for Checklist -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-cream-100/70 px-4 py-3 rounded-xl border border-cream-200 no-print">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-semibold text-ink-main">場勘項目填寫進度：</span>
+            <div class="w-32 sm:w-44 h-2 bg-cream-200 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-morandi-pinkDark transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="progressText" class="text-xs font-medium text-morandi-pinkDark">0 / 0 項已記錄</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="setChecklistFilter('ALL')" data-filter="ALL" class="chk-filter-btn px-2.5 py-1 text-xs rounded-lg font-medium bg-ink-main text-white">全部項目</button>
+            <button onclick="setChecklistFilter('FILLED')" data-filter="FILLED" class="chk-filter-btn px-2.5 py-1 text-xs rounded-lg font-medium bg-white text-ink-sub border border-cream-200 hover:bg-cream-100">已填寫/有照片</button>
+            <button onclick="setChecklistFilter('EMPTY')" data-filter="EMPTY" class="chk-filter-btn px-2.5 py-1 text-xs rounded-lg font-medium bg-white text-ink-sub border border-cream-200 hover:bg-cream-100">尚未確認</button>
+          </div>
+        </div>
+
+        <!-- Checklist Categories Container -->
+        <div id="checklistContainer" class="space-y-6">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Add Custom Category Button -->
+        <div class="pt-2 flex justify-center no-print">
+          <button onclick="addNewCategory()" class="px-4 py-2.5 text-xs font-semibold rounded-xl bg-white hover:bg-morandi-pinkLight/40 text-morandi-pinkDark border border-dashed border-morandi-pink transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            新增自訂場勘分類（例如：文定儀式、迎娶房、婚紗攝影動線）
+          </button>
+        </div>
+
+        <!-- General Extra Notes -->
+        <div class="bg-cream-100/50 rounded-xl p-4 border border-cream-200 space-y-2 print-card">
+          <div class="flex items-center justify-between">
+            <label class="serif-title text-sm font-bold text-ink-main flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-warmgold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+              場地整體優缺點總結 / 回家討論備忘
+            </label>
+          </div>
+          <textarea id="venueSummaryNotes" oninput="updateVenueMeta('summaryNotes', this.value)" rows="3" placeholder="記錄整體第一印象、最大優點、最擔心的缺點，或需要再跟業務確認的細節..." class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none leading-relaxed"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-morandi-pink text-sm flex items-center gap-1 bg-white/10 px-3 py-1 rounded-full">
+        <span>關閉預覽</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="場勘照片大圖" class="max-h-[82vh] max-w-full rounded-xl shadow-2xl object-contain border border-white/20" />
+      <p id="lightboxCaption" class="text-white/90 text-xs mt-2.5 bg-black/50 px-3 py-1 rounded-full"></p>
+    </div>
+  </div>
+
+  <!-- Compare Venues Modal -->
+  <div id="compareModal" onclick="closeCompareModal()" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-2xl border border-cream-200 shadow-2xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 bg-gradient-to-r from-morandi-pinkLight to-warmgold-light/60 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="serif-title text-lg font-bold text-ink-main">多場地專案與條件總覽比較</h3>
+          <p class="text-xs text-ink-sub">橫向對照各場地的專案價格、包含服務項目與戶外證婚雨備條件</p>
+        </div>
+        <button onclick="closeCompareModal()" class="p-1.5 rounded-lg hover:bg-white/60 text-ink-main">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="compareModalBody" class="p-5 overflow-auto flex-1">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-ink-main text-white text-xs px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    提示訊息
+  </div>
+
+  <!-- Firebase Realtime Database SDK (Compat for clean single-file integration) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    // ==========================================
+    // 0. Firebase Cloud Sync Configuration
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPtZlJDHc2C_WFo-xdTI8qb0lMDecSI0I",
+      authDomain: "wedding-venue-checklist.firebaseapp.com",
+      databaseURL: "https://wedding-venue-checklist-default-rtdb.firebaseio.com",
+      projectId: "wedding-venue-checklist",
+      storageBucket: "wedding-venue-checklist.firebasestorage.app",
+      messagingSenderId: "362717860496",
+      appId: "1:362717860496:web:da1919644e28822fd0fe15",
+      measurementId: "G-0BZD4VLMMD"
+    };
+
+    let dbRef = null;
+    let isApplyingRemoteUpdate = false;
+    let cloudPushTimer = null;
+    let lastCloudPayloadHash = "";
+
+    try {
+      if (typeof firebase !== "undefined") {
+        firebase.initializeApp(firebaseConfig);
+        dbRef = firebase.database().ref("wedding_checklist_shared_v1");
+      }
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
+    // ==========================================
+    // 1. Default Auspicious Dates Data (預設吉日清單)
+    // ==========================================
+    const DEFAULT_AUSPICIOUS_DATES = [
+      // 2027年
+      { date: '2027-10-02', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-03', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-09', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-10', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-17', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-24', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-10-30', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-10-31', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+
+      { date: '2027-11-06', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-11-07', day: '週日', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-11-14', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-11-20', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-11-21', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2027-11-27', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-11-28', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+
+      { date: '2027-12-11', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2027-12-19', day: '週日', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+
+      // 2028年
+      { date: '2028-03-04', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-03-11', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2028-03-12', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-03-18', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-03-19', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-03-26', day: '週日', isWeekend: true, isAuspicious: false, note: '週末好日' },
+
+      { date: '2028-04-08', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-04-09', day: '週日', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2028-04-16', day: '週日', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' },
+      { date: '2028-04-22', day: '週六', isWeekend: true, isAuspicious: false, note: '週末好日' },
+      { date: '2028-04-29', day: '週六', isWeekend: true, isAuspicious: true,  note: '宜嫁娶' }
+    ];
+
+    function getWeekdayInfo(dateStr) {
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) {
+        return { day: '', isWeekend: false };
+      }
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const wd = dt.getDay();
+      const names = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      return {
+        day: names[wd] || '',
+        isWeekend: wd === 0 || wd === 6
+      };
+    }
+
+    function normalizeDateItem(item) {
+      const info = getWeekdayInfo(item.date);
+      const note = (item.note || '').trim();
+      const isAuspicious = item.isAuspicious !== undefined ? Boolean(item.isAuspicious) : note.includes('宜嫁娶');
+      return {
+        date: item.date,
+        day: item.day || info.day,
+        isWeekend: item.isWeekend !== undefined ? Boolean(item.isWeekend) : info.isWeekend,
+        isAuspicious: isAuspicious,
+        note: note || (isAuspicious ? '宜嫁娶' : (info.isWeekend ? '週末好日' : '平日檔期'))
+      };
+    }
+
+    function cloneDefaultDates() {
+      return DEFAULT_AUSPICIOUS_DATES.map(d => normalizeDateItem({ ...d }));
+    }
+
+    function sortDatesList(list) {
+      return list.sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    // ==========================================
+    // 2. Default Package Inclusion Options
+    // ==========================================
+    const DEFAULT_PACKAGE_OPTIONS = [
+      '前一晚住宿（新娘房/蜜月套房）',
+      '婚禮企劃',
+      '婚禮主持人',
+      '貼身小管家',
+      '基本音響與投影設備',
+      '主桌與客桌鮮花佈置',
+      '迎賓背板/相本桌佈置',
+      '迎賓雞尾酒/餐前小點',
+      '婚禮香檳塔 / 證婚氣泡酒',
+      '試菜優惠（如8折/免費）',
+      '賓客免費停車時數',
+      '電子喜帖 / 桌卡菜單印製',
+      '禮車停車位'
+    ];
+
+    // ==========================================
+    // 3. Default Checklist Template (Categories & Items)
+    // ==========================================
+    const DEFAULT_CHECKLIST_CATEGORIES = [
+      {
+        id: 'outdoor',
+        title: '戶外證婚與雨備方案',
+        badge: '核心重點',
+        items: [
+          { id: 'outdoor_space', label: '戶外證婚場地型態與容納人數', hint: '草地/露台/教堂？可容納幾位觀禮賓客？椅背花與音響是否包含？' },
+          { id: 'rain_backup', label: '戶外證婚雨備方案（極重要）', hint: '雨備場地在哪（原宴會廳內/走廊/備用廳）？最晚何時決定啟動雨備？是否退費或折抵？' },
+          { id: 'sun_wind', label: '日照西曬、遮陽與風大問題', hint: '證婚時段太陽方向會不會刺眼？有無遮陽棚或防風設計？' },
+          { id: 'outdoor_flow', label: '戶外證婚到宴會廳的移動動線', hint: '賓客從證婚區進宴會廳距離多遠？長輩或輪椅是否方便移動？' }
+        ]
+      },
+      {
+        id: 'bridal_room',
+        title: '新娘化妝室與專屬動線',
+        badge: '新娘舒適度',
+        items: [
+          { id: 'bridal_size', label: '新娘休息室空間大小與採光', hint: '容納新娘、新秘、攝影師、伴娘會不會太擠？全身鏡與梳化燈光是否明亮？' },
+          { id: 'bridal_toilet', label: '新娘房是否有「獨立專屬廁所」', hint: '穿澎裙/魚尾禮服上廁所是否方便？不需要跟賓客共用外面的洗手間？' },
+          { id: 'private_elevator', label: '是否有「獨立電梯」或專屬通道', hint: '從新娘房到宴會廳、或一樓大廳到宴會廳是否有專屬電梯，避免進場前跟賓客尷尬碰面？' },
+          { id: 'bridal_meal', label: '新人餐前點心與主桌打包服務', hint: '開宴前有無提供新人小點心？敬酒沒吃到的主桌菜色是否協助打包送至新娘房？' }
+        ]
+      },
+      {
+        id: 'traffic',
+        title: '賓客交通與停車場資訊',
+        badge: '賓客體驗',
+        items: [
+          { id: 'parking_count', label: '停車場位置與可停車輛數', hint: '地下室平面/機械車位？大約可停幾輛車？客滿時附近有無特約停車場？' },
+          { id: 'parking_fee', label: '賓客停車折抵方式與禮車位', hint: '賓客免費停幾小時？如何消磁？主婚人與禮車是否保留專屬車位？' },
+          { id: 'public_transit', label: '大眾運輸便利性（捷運/高鐵/公車）', hint: '距離最近捷運站步行幾分鐘？有無提供定時接駁車？' }
+        ]
+      },
+      {
+        id: 'banquet_hall',
+        title: '宴會廳硬體、動線與視覺美感',
+        badge: '現場氛圍',
+        items: [
+          { id: 'hall_capacity', label: '場地容納桌數、低消與柱子遮擋', hint: '保證桌數與最大容納桌數？廳內有無大柱子會擋到賓客看舞台的視線？' },
+          { id: 'table_spacing', label: '桌距會不會太窄（走道寬度）', hint: '滿桌狀態下椅背與椅背之間距離？新娘穿大澎裙走紅毯/敬酒會不會卡住？' },
+          { id: 'entrance_flow', label: '進場動線（L型 / 直線 / 雙開門）', hint: '進場門位置與紅毯長度？有無階梯（穿高跟鞋與禮服安全考量）？' },
+          { id: 'sendoff_space', label: '送客空間大小與背板限制', hint: '送客區在廳外走廊還是廳內？背板寬度與高度限制？會不會跟隔壁廳送客打架？' },
+          { id: 'lighting', label: '宴會廳燈光效果與追光燈', hint: '挑高幾米？進場有無Follow燈（追光燈）？燈光色溫拍起來膚色好不好看（避免死白或過黃）？' },
+          { id: 'decor_colors', label: '桌巾、椅套與地毯顏色風格', hint: '地毯花色是否老氣？桌巾與椅背有幾種色系可選？是否符合想要的婚禮色調？' },
+          { id: 'screen_stage', label: '投影幕數量、尺寸與舞台位置', hint: '主舞台大小與高度？有幾個投影幕（雙側或單面）？後排賓客看影片清不清楚？' }
+        ]
+      },
+      {
+        id: 'catering',
+        title: '菜色、酒水與包套方案',
+        badge: '預算核心',
+        items: [
+          { id: 'menu_options', label: '喜宴菜色價位、菜量與素食套餐', hint: '起桌價與服務費（10%）？能否換菜或升級？個人素食套餐價格怎麼算？' },
+          { id: 'beverage_cost', label: '酒水費用計算方式與開瓶費', hint: '果汁是否無限暢飲？每桌紅酒幾瓶？自帶酒水開瓶費怎麼收（按桌或按瓶）？' },
+          { id: 'planner_host', label: '是否包含婚企、主持人與小管家', hint: '包套內含婚禮企劃與主持人嗎？還是需另外加價？小管家跟場到送客結束嗎？' },
+          { id: 'deposit_terms', label: '訂金比例、延期/取消與天災條款', hint: '下訂需付幾成？若遇颱風等不可抗力因素如何改期或退費？' }
+        ]
+      },
+      {
+        id: 'av_logistics',
+        title: '音響設備、廠商進場與時間限制',
+        badge: '細節加分',
+        items: [
+          { id: 'sound_system', label: '是否包含專業音響設備與音控人員', hint: '無線麥克風有幾支？播放影片/音樂支援什麼格式（筆電HDMI/USB）？有專人音控嗎？' },
+          { id: 'vendor_time', label: '佈置廠商進撤場時間與超時費', hint: '婚佈最早幾點可進場？午宴/晚宴最晚幾點前要撤場完畢？超時費每小時多少？' },
+          { id: 'special_effects', label: '進場特效限制（泡泡機/乾冰/仙女棒）', hint: '戶外或廳內能否使用泡泡機、花瓣雨、拉炮或仙女棒？有無清潔費？' }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 4. State Management & Persistence
+    // ==========================================
+    const STORAGE_KEY = 'wedding_venue_checklist_v3';
+    const LEGACY_KEYS = ['wedding_venue_checklist_v2', 'wedding_venue_checklist_v1'];
+
+    let appState = {
+      auspiciousDates: cloneDefaultDates(),
+      favoriteDates: [],
+      venues: [],
+      activeVenueId: null,
+      monthFilter: 'ALL',
+      checklistFilter: 'ALL',
+      dateSectionOpen: true
+    };
+
+    function generateId(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    }
+
+    function createBlankPackage(index = 1) {
+      return {
+        id: generateId('pkg'),
+        name: index === 1 ? '方案 1（預設婚宴專案）' : `方案 ${index}`,
+        tablePrice: '',
+        minGuarantee: '',
+        outdoorPrice: '',
+        includedItems: [],
+        customOptions: [...DEFAULT_PACKAGE_OPTIONS],
+        notes: '',
+        photos: [],
+        collapsed: false
+      };
+    }
+
+    function createBlankVenue(index = 1) {
+      return {
+        id: generateId('venue'),
+        name: index === 1 ? '心儀場地 A（點擊修改名稱）' : `比較場地 ${String.fromCharCode(64 + index)}`,
+        hall: '',
+        contact: '',
+        capacity: '',
+        dateStatus: '',
+        rating: 0,
+        summaryNotes: '',
+        packages: [createBlankPackage(1)],
+        categories: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST_CATEGORIES)),
+        items: {} // { [itemId]: { text: '', photos: [], status: '' } }
+      };
+    }
+
+    function migrateVenueData(venue) {
+      // Ensure categories exist on venue level so user can add/edit/delete per venue
+      if (!Array.isArray(venue.categories) || venue.categories.length === 0) {
+        venue.categories = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST_CATEGORIES));
+      }
+      // Migrate old single `pkg` object to `packages` array
+      if (!Array.isArray(venue.packages)) {
+        if (venue.pkg && typeof venue.pkg === 'object') {
+          venue.packages = [{
+            id: generateId('pkg'),
+            name: venue.pkg.name || '婚宴專案方案',
+            tablePrice: venue.pkg.tablePrice || '',
+            minGuarantee: venue.pkg.minGuarantee || '',
+            outdoorPrice: venue.pkg.outdoorPrice || '',
+            includedItems: Array.isArray(venue.pkg.includedItems) ? venue.pkg.includedItems : [],
+            customOptions: Array.isArray(venue.pkg.customOptions) ? venue.pkg.customOptions : [...DEFAULT_PACKAGE_OPTIONS],
+            notes: venue.pkg.notes || '',
+            photos: Array.isArray(venue.pkg.photos) ? venue.pkg.photos : [],
+            collapsed: false
+          }];
+          delete venue.pkg;
+        } else {
+          venue.packages = [createBlankPackage(1)];
+        }
+      }
+      if (!venue.items) venue.items = {};
+      return venue;
+    }
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const legacyKey of LEGACY_KEYS) {
+            const legacyRaw = localStorage.getItem(legacyKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
+
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.venues) && parsed.venues.length > 0) {
+            parsed.venues = parsed.venues.map(migrateVenueData);
+            const loadedDates = Array.isArray(parsed.auspiciousDates) && parsed.auspiciousDates.length > 0
+              ? sortDatesList(parsed.auspiciousDates.map(normalizeDateItem))
+              : cloneDefaultDates();
+
+            appState = {
+              auspiciousDates: loadedDates,
+              favoriteDates: parsed.favoriteDates || [],
+              venues: parsed.venues,
+              activeVenueId: parsed.activeVenueId || parsed.venues[0].id,
+              monthFilter: parsed.monthFilter || 'ALL',
+              checklistFilter: parsed.checklistFilter || 'ALL',
+              dateSectionOpen: parsed.dateSectionOpen !== undefined ? parsed.dateSectionOpen : true
+            };
+            saveState(true);
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+      const firstVenue = createBlankVenue(1);
+      appState.auspiciousDates = cloneDefaultDates();
+      appState.venues = [firstVenue];
+      appState.activeVenueId = firstVenue.id;
+      saveState(true);
+    }
+
+    function updateSyncBadge(state, text) {
+      const statusEl = document.getElementById('saveStatus');
+      if (!statusEl) return;
+      if (state === 'syncing') {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block animate-ping"></span> ${text || '同步中...'}`;
+      } else if (state === 'synced') {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> ${text || '雲端已同步'}`;
+      } else if (state === 'offline') {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></span> ${text || '離線/連線失敗'}`;
+      }
+    }
+
+    function buildSharedPayload() {
+      return {
+        auspiciousDates: appState.auspiciousDates || [],
+        favoriteDates: appState.favoriteDates || [],
+        venues: appState.venues || [],
+        updatedAt: Date.now()
+      };
+    }
+
+    function normalizeFirebaseArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(x => x !== null && x !== undefined);
+      if (typeof val === 'object') return Object.values(val);
+      return [];
+    }
+
+    function hydrateRemoteVenue(rawVenue) {
+      const v = { ...rawVenue };
+      v.packages = normalizeFirebaseArray(v.packages).map(pkg => ({
+        ...pkg,
+        includedItems: normalizeFirebaseArray(pkg.includedItems),
+        customOptions: pkg.customOptions ? normalizeFirebaseArray(pkg.customOptions) : [...DEFAULT_PACKAGE_OPTIONS],
+        photos: normalizeFirebaseArray(pkg.photos)
+      }));
+      v.categories = normalizeFirebaseArray(v.categories).map(cat => ({
+        ...cat,
+        items: normalizeFirebaseArray(cat.items)
+      }));
+      const cleanItems = {};
+      if (v.items && typeof v.items === 'object') {
+        Object.keys(v.items).forEach(k => {
+          const rec = v.items[k] || {};
+          cleanItems[k] = {
+            text: rec.text || '',
+            status: rec.status || '',
+            photos: normalizeFirebaseArray(rec.photos)
+          };
+        });
+      }
+      v.items = cleanItems;
+      return migrateVenueData(v);
+    }
+
+    function pushToFirebaseNow() {
+      if (!dbRef || isApplyingRemoteUpdate) return;
+      const payload = buildSharedPayload();
+      const fingerprint = JSON.stringify({ d: payload.auspiciousDates, f: payload.favoriteDates, v: payload.venues });
+      if (fingerprint === lastCloudPayloadHash) {
+        updateSyncBadge('synced', '雲端已同步');
+        return;
+      }
+      lastCloudPayloadHash = fingerprint;
+      updateSyncBadge('syncing', '雲端同步中...');
+      dbRef.set(payload)
+        .then(() => {
+          updateSyncBadge('synced', '雲端已同步');
+        })
+        .catch((err) => {
+          console.error('Firebase write error:', err);
+          updateSyncBadge('offline', '雲端同步失敗（請檢查資料庫規則）');
+        });
+    }
+
+    function saveState(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Storage quota exceeded or error:', e);
+        showToast('⚠️ 瀏覽器本機空間已滿，建議刪除部分過大照片');
+      }
+
+      if (!silent && !isApplyingRemoteUpdate && dbRef) {
+        updateSyncBadge('syncing', '儲存並同步中...');
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => {
+          pushToFirebaseNow();
+        }, 450);
+      }
+    }
+
+    function initFirebaseRealtimeSync() {
+      if (!dbRef) {
+        updateSyncBadge('offline', '僅本機模式（SDK未載入）');
+        return;
+      }
+
+      dbRef.on('value', (snapshot) => {
+        const remoteData = snapshot.val();
+        if (!remoteData || !remoteData.venues) {
+          pushToFirebaseNow();
+          return;
+        }
+
+        const remoteDatesRaw = normalizeFirebaseArray(remoteData.auspiciousDates);
+        const remoteDates = remoteDatesRaw.length > 0
+          ? sortDatesList(remoteDatesRaw.map(normalizeDateItem))
+          : appState.auspiciousDates;
+        const remoteFavDates = normalizeFirebaseArray(remoteData.favoriteDates);
+        const remoteVenues = normalizeFirebaseArray(remoteData.venues).map(hydrateRemoteVenue);
+
+        if (remoteVenues.length === 0) return;
+
+        const incomingFingerprint = JSON.stringify({ d: remoteDates, f: remoteFavDates, v: remoteVenues });
+        if (incomingFingerprint === lastCloudPayloadHash) {
+          updateSyncBadge('synced', '雲端已同步');
+          return;
+        }
+
+        const activeEl = document.activeElement;
+        const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+
+        isApplyingRemoteUpdate = true;
+        lastCloudPayloadHash = incomingFingerprint;
+        appState.auspiciousDates = remoteDates;
+        appState.favoriteDates = remoteFavDates;
+        appState.venues = remoteVenues;
+        if (!appState.venues.some(v => v.id === appState.activeVenueId)) {
+          appState.activeVenueId = appState.venues[0].id;
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+
+        renderDates();
+        if (!isTyping) {
+          renderAllVenueContent();
+        } else {
+          renderVenueTabs();
+          updateProgress();
+        }
+
+        isApplyingRemoteUpdate = false;
+        updateSyncBadge('synced', '已接收最新同步');
+      }, (err) => {
+        console.error('Firebase read error:', err);
+        updateSyncBadge('offline', '雲端讀取受限');
+      });
+    }
+
+    function getActiveVenue() {
+      let v = appState.venues.find(x => x.id === appState.activeVenueId);
+      if (!v && appState.venues.length > 0) {
+        v = appState.venues[0];
+        appState.activeVenueId = v.id;
+      }
+      return v;
+    }
+
+    // ==========================================
+    // 5. Render & Maintain Auspicious Dates (新增、編輯、刪除、重設)
+    // ==========================================
+    function toggleDateSection() {
+      appState.dateSectionOpen = !appState.dateSectionOpen;
+      saveState(true);
+      applyDateSectionState();
+    }
+
+    function applyDateSectionState() {
+      const body = document.getElementById('dateSectionBody');
+      const btn = document.getElementById('toggleDateBtn');
+      if (appState.dateSectionOpen) {
+        body.classList.remove('hidden');
+        btn.textContent = '收合';
+      } else {
+        body.classList.add('hidden');
+        btn.textContent = '展開吉日清單';
+      }
+    }
+
+    function toggleAddDateForm(forceState) {
+      const bar = document.getElementById('addDateFormBar');
+      if (!bar) return;
+      const shouldShow = forceState !== undefined ? forceState : bar.classList.contains('hidden');
+      if (shouldShow) {
+        bar.classList.remove('hidden');
+        document.getElementById('newDateInput')?.focus();
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function submitNewDate() {
+      const dateInput = document.getElementById('newDateInput');
+      const noteInput = document.getElementById('newDateNoteInput');
+      const auspCheck = document.getElementById('newDateAuspiciousCheck');
+
+      const dateVal = (dateInput?.value || '').trim();
+      if (!dateVal) {
+        showToast('請先選擇要新增的日期！');
+        return;
+      }
+
+      const existingIdx = appState.auspiciousDates.findIndex(x => x.date === dateVal);
+      const customNote = (noteInput?.value || '').trim();
+      const isAusp = Boolean(auspCheck?.checked) || customNote.includes('宜嫁娶');
+
+      const newItem = normalizeDateItem({
+        date: dateVal,
+        isAuspicious: isAusp,
+        note: customNote || (isAusp ? '宜嫁娶' : '')
+      });
+
+      if (existingIdx > -1) {
+        appState.auspiciousDates[existingIdx] = newItem;
+        showToast(`已更新 ${dateVal} 的吉日設定`);
+      } else {
+        appState.auspiciousDates.push(newItem);
+        sortDatesList(appState.auspiciousDates);
+        showToast(`已新增婚禮日期 ${dateVal}`);
+      }
+
+      if (noteInput) noteInput.value = '';
+      if (auspCheck) auspCheck.checked = false;
+      toggleAddDateForm(false);
+
+      saveState();
+      renderDates();
+    }
+
+    function editDateItem(dateStr, event) {
+      if (event) event.stopPropagation();
+      const item = appState.auspiciousDates.find(x => x.date === dateStr);
+      if (!item) return;
+
+      const newNote = prompt(`修改 ${dateStr} (${item.day}) 的備註標籤（輸入「宜嫁娶」會自動標示為金色吉日）：`, item.note || '');
+      if (newNote === null) return;
+
+      const trimmed = newNote.trim();
+      item.note = trimmed || (item.isWeekend ? '週末好日' : '平日檔期');
+      item.isAuspicious = item.note.includes('宜嫁娶');
+
+      saveState();
+      renderDates();
+      showToast(`已更新 ${dateStr} 備註`);
+    }
+
+    function deleteDateItem(dateStr, event) {
+      if (event) event.stopPropagation();
+      if (!confirm(`確定要從清單中刪除 ${dateStr} 嗎？`)) return;
+
+      appState.auspiciousDates = appState.auspiciousDates.filter(x => x.date !== dateStr);
+      appState.favoriteDates = appState.favoriteDates.filter(d => d !== dateStr);
+
+      saveState();
+      renderDates();
+      showToast(`已刪除日期 ${dateStr}`);
+    }
+
+    function resetDefaultDates() {
+      if (!confirm('確定要將吉日清單重設為預設的 2027–2028 年清單嗎？（自訂新增的日期將被覆蓋）')) return;
+      appState.auspiciousDates = cloneDefaultDates();
+      appState.monthFilter = 'ALL';
+      saveState();
+      renderDates();
+      showToast('已恢復預設吉日清單');
+    }
+
+    function setMonthFilter(month) {
+      appState.monthFilter = month;
+      renderDates();
+    }
+
+    function toggleFavoriteDate(dateStr) {
+      const idx = appState.favoriteDates.indexOf(dateStr);
+      if (idx > -1) {
+        appState.favoriteDates.splice(idx, 1);
+        showToast(`已從首選移除 ${dateStr}`);
+      } else {
+        appState.favoriteDates.push(dateStr);
+        appState.favoriteDates.sort();
+        showToast(`已收藏心儀吉日 ${dateStr}`);
+      }
+      saveState();
+      renderDates();
+    }
+
+    function renderMonthTabs() {
+      const tabsContainer = document.getElementById('monthTabs');
+      if (!tabsContainer) return;
+
+      const monthSet = new Set(appState.auspiciousDates.map(item => item.date.slice(0, 7)));
+      const months = Array.from(monthSet).sort();
+
+      if (appState.monthFilter !== 'ALL' && !monthSet.has(appState.monthFilter)) {
+        appState.monthFilter = 'ALL';
+      }
+
+      let html = `
+        <button onclick="setMonthFilter('ALL')" data-month="ALL" class="month-tab px-3 py-1 text-xs rounded-full font-medium transition ${
+          appState.monthFilter === 'ALL'
+            ? 'bg-ink-main text-white'
+            : 'bg-white text-ink-sub border border-cream-200 hover:bg-cream-100'
+        }">全部月份 (${appState.auspiciousDates.length})</button>
+      `;
+
+      months.forEach(ym => {
+        const [y, m] = ym.split('-');
+        const count = appState.auspiciousDates.filter(d => d.date.startsWith(ym)).length;
+        const isActive = appState.monthFilter === ym;
+        html += `
+          <button onclick="setMonthFilter('${ym}')" data-month="${ym}" class="month-tab px-3 py-1 text-xs rounded-full font-medium transition ${
+            isActive
+              ? 'bg-ink-main text-white'
+              : 'bg-white text-ink-sub border border-cream-200 hover:bg-cream-100'
+          }">${y}年 ${parseInt(m, 10)}月 (${count})</button>
+        `;
+      });
+
+      tabsContainer.innerHTML = html;
+    }
+
+    function renderDates() {
+      renderMonthTabs();
+      const weekendOnly = document.getElementById('weekendOnlyToggle').checked;
+      const favContainer = document.getElementById('favDatesList');
+      const gridContainer = document.getElementById('datesGrid');
+
+      if (appState.favoriteDates.length === 0) {
+        favContainer.innerHTML = '<span class="text-xs text-ink-muted">點擊下方日期卡片即可加入收藏</span>';
+      } else {
+        favContainer.innerHTML = appState.favoriteDates.map(d => {
+          const info = appState.auspiciousDates.find(x => x.date === d) || getWeekdayInfo(d);
+          const dayLabel = info && info.day ? `(${info.day})` : '';
+          return `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-morandi-pinkDark text-white shadow-sm">
+              ${d} ${dayLabel}
+              <button onclick="toggleFavoriteDate('${d}')" class="hover:text-cream-200 ml-0.5 font-bold" title="取消收藏">&times;</button>
+            </span>
+          `;
+        }).join('');
+      }
+
+      const filtered = appState.auspiciousDates.filter(item => {
+        if (appState.monthFilter !== 'ALL' && !item.date.startsWith(appState.monthFilter)) return false;
+        if (weekendOnly && !item.isWeekend) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        gridContainer.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-ink-muted">此篩選條件下無符合的吉日，請切換月份或點擊右上角「+ 新增吉日」</div>`;
+        return;
+      }
+
+      gridContainer.innerHTML = filtered.map(item => {
+        const isFav = appState.favoriteDates.includes(item.date);
+        const [y, m, d] = item.date.split('-');
+        const isAusp = item.isAuspicious || (item.note && item.note.includes('宜嫁娶'));
+
+        const cardBase = isFav
+          ? 'bg-morandi-pinkLight border-morandi-pinkDark ring-1 ring-morandi-pinkDark'
+          : isAusp
+            ? 'bg-warmgold-light/85 border-warmgold/60 hover:border-warmgold'
+            : 'bg-white border-cream-200 hover:border-morandi-pink/60';
+
+        return `
+          <div onclick="toggleFavoriteDate('${item.date}')" class="group relative cursor-pointer rounded-xl p-3 border transition-all duration-150 flex flex-col justify-between select-none ${cardBase}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-medium text-ink-sub">${y}年</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.isWeekend ? 'bg-warmgold text-white' : 'bg-cream-200 text-ink-sub'}">
+                  ${item.day}
+                </span>
+                <div class="no-print flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                  <button type="button" onclick="editDateItem('${item.date}', event)" title="修改備註" class="p-0.5 rounded hover:bg-black/10 text-ink-sub hover:text-ink-main">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                  </button>
+                  <button type="button" onclick="deleteDateItem('${item.date}', event)" title="刪除此日期" class="p-0.5 rounded hover:bg-rose-500 hover:text-white text-ink-sub">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="my-1.5 flex items-baseline justify-between gap-1">
+              <span class="serif-title text-base font-bold text-ink-main">${parseInt(m, 10)}/${parseInt(d, 10)}</span>
+              ${isAusp ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-warmgold/20 text-warmgold-dark font-bold">宜嫁娶</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-black/5">
+              <span class="text-[11px] ${isAusp ? 'text-warmgold-dark font-semibold' : 'text-ink-sub'} truncate">${escapeHtml(item.note)}</span>
+              <svg class="w-4 h-4 shrink-0 ${isFav ? 'text-morandi-pinkDark fill-current' : 'text-ink-muted/40'}" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 6. Venue Tabs & Metadata
+    // ==========================================
+    function renderVenueTabs() {
+      const container = document.getElementById('venueTabsContainer');
+      container.innerHTML = appState.venues.map(v => {
+        const isActive = v.id === appState.activeVenueId;
+        const pkgCount = v.packages ? v.packages.length : 0;
+        return `
+          <button onclick="switchVenue('${v.id}')" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl transition flex items-center gap-2 ${
+            isActive
+              ? 'bg-ink-main text-white shadow-sm'
+              : 'bg-cream-50 text-ink-sub border border-cream-200 hover:bg-white hover:text-ink-main'
+          }">
+            <span class="truncate max-w-[160px]">${escapeHtml(v.name || '未命名場地')}</span>
+            ${pkgCount > 0 ? `<span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-warmgold-light text-warmgold-dark'}">${pkgCount}方案</span>` : ''}
+            ${v.rating > 0 ? `<span class="text-[11px] text-amber-400">★${v.rating}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchVenue(venueId) {
+      appState.activeVenueId = venueId;
+      saveState(true);
+      renderAllVenueContent();
+    }
+
+    function addNewVenue() {
+      const nextNum = appState.venues.length + 1;
+      const newVenue = createBlankVenue(nextNum);
+      appState.venues.push(newVenue);
+      appState.activeVenueId = newVenue.id;
+      saveState();
+      renderAllVenueContent();
+      showToast('已新增比較場地');
+    }
+
+    function deleteCurrentVenue() {
+      if (appState.venues.length <= 1) {
+        showToast('至少需保留一個場地分頁喔！');
+        return;
+      }
+      const v = getActiveVenue();
+      if (!confirm(`確定要刪除「${v.name}」的所有場勘紀錄、專案內容與照片嗎？此動作無法復原。`)) return;
+      appState.venues = appState.venues.filter(x => x.id !== v.id);
+      appState.activeVenueId = appState.venues[0].id;
+      saveState();
+      renderAllVenueContent();
+      showToast('已刪除該場地');
+    }
+
+    function updateVenueMeta(field, value) {
+      const v = getActiveVenue();
+      if (!v) return;
+      v[field] = value;
+      saveState();
+      if (field === 'name') {
+        renderVenueTabs();
+      }
+    }
+
+    function setVenueRating(stars) {
+      const v = getActiveVenue();
+      if (!v) return;
+      v.rating = v.rating === stars ? 0 : stars;
+      saveState();
+      renderVenueStars();
+      renderVenueTabs();
+    }
+
+    function renderVenueStars() {
+      const v = getActiveVenue();
+      const container = document.getElementById('venueRatingStars');
+      container.innerHTML = [1, 2, 3, 4, 5].map(num => {
+        const filled = v && v.rating >= num;
+        return `
+          <button type="button" onclick="setVenueRating(${num})" class="p-0.5 focus:outline-none transition transform hover:scale-110">
+            <svg class="w-4 h-4 ${filled ? 'text-amber-400 fill-current' : 'text-cream-200'}" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. Multi-Package Management (Create, Edit, Delete)
+    // ==========================================
+    function addNewPackage() {
+      const v = getActiveVenue();
+      if (!v) return;
+      const nextIdx = v.packages.length + 1;
+      v.packages.push(createBlankPackage(nextIdx));
+      saveState();
+      renderPackages();
+      renderVenueTabs();
+      showToast('已新增專案方案');
+    }
+
+    function deletePackage(pkgId) {
+      const v = getActiveVenue();
+      if (!v) return;
+      const pkg = v.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      if (!confirm(`確定要刪除「${pkg.name || '此專案方案'}」嗎？`)) return;
+      v.packages = v.packages.filter(p => p.id !== pkgId);
+      saveState();
+      renderPackages();
+      renderVenueTabs();
+      showToast('已刪除專案方案');
+    }
+
+    function togglePackageCollapse(pkgId) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      pkg.collapsed = !pkg.collapsed;
+      saveState(true);
+      renderPackages();
+    }
+
+    function updatePackageField(pkgId, field, value) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      pkg[field] = value;
+      saveState();
+    }
+
+    function togglePackageItem(pkgId, optionText) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      const idx = pkg.includedItems.indexOf(optionText);
+      if (idx > -1) {
+        pkg.includedItems.splice(idx, 1);
+      } else {
+        pkg.includedItems.push(optionText);
+      }
+      saveState();
+      renderPackages();
+    }
+
+    function addCustomPackageOption(pkgId) {
+      const input = document.getElementById(`newPkgOptInput_${pkgId}`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      if (!pkg.customOptions.includes(val)) {
+        pkg.customOptions.push(val);
+      }
+      if (!pkg.includedItems.includes(val)) {
+        pkg.includedItems.push(val);
+      }
+      input.value = '';
+      saveState();
+      renderPackages();
+      showToast(`已新增並勾選「${val}」`);
+    }
+
+    function editPackageOption(pkgId, oldOptionText) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      const newText = prompt('修改包含項目名稱：', oldOptionText);
+      if (newText === null) return;
+      const trimmed = newText.trim();
+      if (!trimmed || trimmed === oldOptionText) return;
+
+      const optIdx = pkg.customOptions.indexOf(oldOptionText);
+      if (optIdx > -1) {
+        pkg.customOptions[optIdx] = trimmed;
+      }
+      const incIdx = pkg.includedItems.indexOf(oldOptionText);
+      if (incIdx > -1) {
+        pkg.includedItems[incIdx] = trimmed;
+      }
+      saveState();
+      renderPackages();
+      showToast('已更新項目名稱');
+    }
+
+    function deletePackageOption(pkgId, optionText) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      if (!confirm(`確定要移除「${optionText}」這個選項標籤嗎？`)) return;
+      pkg.customOptions = pkg.customOptions.filter(o => o !== optionText);
+      pkg.includedItems = pkg.includedItems.filter(o => o !== optionText);
+      saveState();
+      renderPackages();
+      showToast('已移除該項目標籤');
+    }
+
+    function handlePackagePhotoUpload(pkgId, event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      let processedCount = 0;
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        compressImage(file, 1000, 0.78, (dataUrl) => {
+          pkg.photos.push({
+            id: generateId('pkg_img'),
+            dataUrl: dataUrl,
+            name: file.name
+          });
+          processedCount++;
+          if (processedCount === files.length) {
+            saveState();
+            renderPackages();
+            showToast(`已上傳 ${processedCount} 張專案報價單照片`);
+          }
+        });
+      });
+      event.target.value = '';
+    }
+
+    function deletePackagePhoto(pkgId, photoId) {
+      const v = getActiveVenue();
+      const pkg = v?.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      pkg.photos = pkg.photos.filter(p => p.id !== photoId);
+      saveState();
+      renderPackages();
+      showToast('已移除報價單照片');
+    }
+
+    function renderPackages() {
+      const v = getActiveVenue();
+      const container = document.getElementById('packagesListContainer');
+      if (!v || !container) return;
+
+      if (!v.packages || v.packages.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white/80 rounded-xl p-6 text-center border border-dashed border-warmgold/50 space-y-2">
+            <p class="text-xs text-ink-sub">目前尚未建立任何飯店婚宴專案方案</p>
+            <button onclick="addNewPackage()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-warmgold text-white hover:bg-warmgold-dark transition">
+              + 立即建立第一個專案方案
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = v.packages.map((pkg, idx) => {
+        const includedCount = pkg.includedItems ? pkg.includedItems.length : 0;
+        const photosHtml = (pkg.photos || []).map(p => `
+          <div class="relative group w-20 h-20 rounded-lg overflow-hidden border border-cream-200 bg-cream-100 shrink-0 shadow-sm">
+            <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" onclick="openLightbox('${p.dataUrl}', '${escapeHtml((pkg.name || '專案報價單') + ' - ' + p.name)}')" class="w-full h-full object-cover cursor-zoom-in transition transform group-hover:scale-105" />
+            <button onclick="deletePackagePhoto('${pkg.id}', '${p.id}')" title="刪除照片" class="no-print absolute top-1 right-1 w-5 h-5 rounded-full bg-black/65 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-rose-600 text-xs">
+              &times;
+            </button>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-xl border border-warmgold/35 shadow-sm overflow-hidden print-card">
+            <!-- Package Card Header -->
+            <div class="px-4 py-3 bg-cream-100/80 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-warmgold/15 text-warmgold-dark shrink-0">#${idx + 1}</span>
+                <input type="text" value="${escapeHtml(pkg.name || '')}" oninput="updatePackageField('${pkg.id}', 'name', this.value)" placeholder="輸入專案名稱（如：2028 璀璨午宴專案）" class="serif-title text-sm sm:text-base font-bold text-ink-main bg-transparent border-b border-transparent focus:border-warmgold focus:outline-none flex-1" />
+              </div>
+
+              <div class="flex items-center gap-2 no-print">
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-warmgold-light text-warmgold-dark">
+                  已含 ${includedCount} 項服務
+                </span>
+                <button onclick="togglePackageCollapse('${pkg.id}')" class="px-2 py-1 text-xs text-ink-sub hover:text-ink-main rounded hover:bg-white transition">
+                  ${pkg.collapsed ? '展開編輯' : '收合'}
+                </button>
+                <button onclick="deletePackage('${pkg.id}')" class="px-2 py-1 text-xs text-rose-500 hover:bg-rose-50 rounded border border-rose-200/80 transition flex items-center gap-1" title="刪除此專案方案">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                  刪除專案
+                </button>
+              </div>
+            </div>
+
+            <!-- Package Card Body -->
+            <div class="${pkg.collapsed ? 'hidden' : 'p-4 space-y-4'}">
+              <!-- Pricing Inputs -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-medium text-ink-sub mb-1">每桌起桌價 / 總包套價格</label>
+                  <input type="text" value="${escapeHtml(pkg.tablePrice || '')}" oninput="updatePackageField('${pkg.id}', 'tablePrice', this.value)" placeholder="如：$28,800+10% / 10人桌" class="w-full text-xs px-3 py-2 rounded-lg bg-cream-50 border border-cream-200 focus:border-warmgold focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-ink-sub mb-1">低消門檻 / 適用桌數</label>
+                  <input type="text" value="${escapeHtml(pkg.minGuarantee || '')}" oninput="updatePackageField('${pkg.id}', 'minGuarantee', this.value)" placeholder="如：低消 55 萬 / 滿 20 桌適用" class="w-full text-xs px-3 py-2 rounded-lg bg-cream-50 border border-cream-200 focus:border-warmgold focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-ink-sub mb-1">戶外證婚加購價 / 場地費</label>
+                  <input type="text" value="${escapeHtml(pkg.outdoorPrice || '')}" oninput="updatePackageField('${pkg.id}', 'outdoorPrice', this.value)" placeholder="如：加購 $36,000（含茶點40人份）" class="w-full text-xs px-3 py-2 rounded-lg bg-cream-50 border border-cream-200 focus:border-warmgold focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- Included Items Chips (Editable & Deletable) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between flex-wrap gap-1">
+                  <label class="text-xs font-semibold text-ink-main">專案包含項目（點擊勾選，右側按鈕可修改名稱或刪除標籤）：</label>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(pkg.customOptions || []).map(opt => {
+                    const isChecked = (pkg.includedItems || []).includes(opt);
+                    const escapedOpt = escapeJsString(opt);
+                    return `
+                      <div class="inline-flex items-center rounded-full border text-xs transition ${
+                        isChecked
+                          ? 'bg-warmgold text-white border-warmgold shadow-sm font-medium'
+                          : 'bg-cream-50 text-ink-sub border-cream-200 hover:border-warmgold/60'
+                      }">
+                        <button type="button" onclick="togglePackageItem('${pkg.id}', '${escapedOpt}')" class="pl-3 pr-1.5 py-1 flex items-center gap-1 text-left">
+                          <span>${isChecked ? '✓' : '+'}</span>
+                          <span>${escapeHtml(opt)}</span>
+                        </button>
+                        <span class="no-print flex items-center pr-1.5 gap-0.5 border-l ${isChecked ? 'border-white/25' : 'border-cream-200'} pl-1">
+                          <button type="button" onclick="editPackageOption('${pkg.id}', '${escapedOpt}')" title="修改此項目名稱" class="p-0.5 rounded hover:bg-black/10 opacity-75 hover:opacity-100">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                          </button>
+                          <button type="button" onclick="deletePackageOption('${pkg.id}', '${escapedOpt}')" title="移除此項目標籤" class="p-0.5 rounded hover:bg-rose-500 hover:text-white opacity-75 hover:opacity-100">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                          </button>
+                        </span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Add Custom Package Option Input -->
+                <div class="flex items-center gap-2 pt-1 max-w-md no-print">
+                  <input type="text" id="newPkgOptInput_${pkg.id}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPackageOption('${pkg.id}');}" placeholder="新增自訂包含項目（如：送背板折抵、紅酒升級...）" class="flex-1 text-xs px-3 py-1.5 rounded-lg bg-cream-50 border border-cream-200 focus:border-warmgold focus:outline-none" />
+                  <button type="button" onclick="addCustomPackageOption('${pkg.id}')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-ink-main hover:bg-ink-main/90 text-white transition shrink-0">
+                    + 新增項目
+                  </button>
+                </div>
+              </div>
+
+              <!-- Package Details Notes & Quote Photo Upload -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div class="md:col-span-2">
+                  <label class="block text-[11px] font-medium text-ink-sub mb-1">專案細節補充 / 業務口頭承諾優惠</label>
+                  <textarea oninput="updatePackageField('${pkg.id}', 'notes', this.value)" rows="2" placeholder="記錄例如：滿20桌送一晚行政套房含早餐、主持與企劃為同一人、下訂禮折抵一桌桌錢..." class="w-full text-xs px-3 py-2 rounded-lg bg-cream-50 border border-cream-200 focus:border-warmgold focus:outline-none leading-relaxed">${escapeHtml(pkg.notes || '')}</textarea>
+                </div>
+                <div class="flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[11px] font-medium text-ink-sub">專案報價單 / DM 照片</label>
+                    <label class="no-print cursor-pointer text-[11px] font-medium text-warmgold-dark hover:underline flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                      上傳報價單
+                      <input type="file" accept="image/*" multiple class="hidden" onchange="handlePackagePhotoUpload('${pkg.id}', event)" />
+                    </label>
+                  </div>
+                  <div class="flex flex-wrap gap-2 min-h-[56px] p-2 rounded-lg bg-cream-50 border border-dashed border-cream-200 items-center">
+                    ${photosHtml || '<span class="text-[11px] text-ink-muted">尚未上傳報價單照片</span>'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 8. Checklist Categories & Items (Create, Edit, Delete)
+    // ==========================================
+    function setChecklistFilter(filter) {
+      appState.checklistFilter = filter;
+      document.querySelectorAll('.chk-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'chk-filter-btn px-2.5 py-1 text-xs rounded-lg font-medium bg-ink-main text-white';
+        } else {
+          btn.className = 'chk-filter-btn px-2.5 py-1 text-xs rounded-lg font-medium bg-white text-ink-sub border border-cream-200 hover:bg-cream-100';
+        }
+      });
+      renderChecklist();
+    }
+
+    // Category CRUD
+    function addNewCategory() {
+      const v = getActiveVenue();
+      if (!v) return;
+      const title = prompt('請輸入新場勘分類名稱（例如：文定儀式與迎娶空間）：');
+      if (!title || !title.trim()) return;
+      const badge = prompt('請輸入分類小標籤（選填，例如：儀式重點）：', '自訂分類');
+
+      const newCat = {
+        id: generateId('cat'),
+        title: title.trim(),
+        badge: (badge && badge.trim()) ? badge.trim() : '自訂分類',
+        items: [
+          {
+            id: generateId('item'),
+            label: `${title.trim()} - 重點確認 1`,
+            hint: '點擊右側鉛筆可修改此欄位標題與小提醒，下方輸入框可打字或上傳照片'
+          }
+        ]
+      };
+      v.categories.push(newCat);
+      saveState();
+      renderChecklist();
+      showToast(`已新增分類「${newCat.title}」`);
+    }
+
+    function editCategory(catId) {
+      const v = getActiveVenue();
+      const cat = v?.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      const newTitle = prompt('修改分類名稱：', cat.title);
+      if (newTitle === null) return;
+      if (newTitle.trim()) {
+        cat.title = newTitle.trim();
+      }
+      const newBadge = prompt('修改分類右側標籤：', cat.badge || '');
+      if (newBadge !== null && newBadge.trim()) {
+        cat.badge = newBadge.trim();
+      }
+      saveState();
+      renderChecklist();
+      showToast('已更新分類標題');
+    }
+
+    function deleteCategory(catId) {
+      const v = getActiveVenue();
+      const cat = v?.categories.find(c => c.id === catId);
+      if (!cat) return;
+      if (!confirm(`確定要刪除整個「${cat.title}」分類及其底下所有欄位與照片嗎？`)) return;
+
+      // Clean up item records
+      cat.items.forEach(item => {
+        delete v.items[item.id];
+      });
+      v.categories = v.categories.filter(c => c.id !== catId);
+      saveState();
+      renderChecklist();
+      showToast(`已刪除分類「${cat.title}」`);
+    }
+
+    // Checklist Item CRUD
+    let editingItemId = null;
+
+    function addNewChecklistItem(catId) {
+      const v = getActiveVenue();
+      const cat = v?.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      const label = prompt(`在「${cat.title}」新增場勘欄位名稱：`);
+      if (!label || !label.trim()) return;
+      const hint = prompt('請輸入此欄位的檢核提醒說明（選填）：', '');
+
+      const newItem = {
+        id: generateId('item'),
+        label: label.trim(),
+        hint: (hint && hint.trim()) ? hint.trim() : '現場確認細節、尺寸或業務回覆紀錄'
+      };
+      cat.items.push(newItem);
+      saveState();
+      renderChecklist();
+      showToast(`已新增欄位「${newItem.label}」`);
+    }
+
+    function startEditItemMeta(itemId) {
+      editingItemId = itemId;
+      renderChecklist();
+    }
+
+    function cancelEditItemMeta() {
+      editingItemId = null;
+      renderChecklist();
+    }
+
+    function saveItemMeta(catId, itemId) {
+      const v = getActiveVenue();
+      const cat = v?.categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const labelInput = document.getElementById(`editItemLabel_${itemId}`);
+      const hintInput = document.getElementById(`editItemHint_${itemId}`);
+
+      if (labelInput && labelInput.value.trim()) {
+        item.label = labelInput.value.trim();
+      }
+      if (hintInput) {
+        item.hint = hintInput.value.trim();
+      }
+      editingItemId = null;
+      saveState();
+      renderChecklist();
+      showToast('已更新欄位名稱與提醒');
+    }
+
+    function deleteChecklistItem(catId, itemId) {
+      const v = getActiveVenue();
+      const cat = v?.categories.find(c => c.id === catId);
+      const item = cat?.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (!confirm(`確定要刪除「${item.label}」這個欄位嗎？`)) return;
+      cat.items = cat.items.filter(i => i.id !== itemId);
+      delete v.items[itemId];
+      if (editingItemId === itemId) editingItemId = null;
+      saveState();
+      renderChecklist();
+      showToast('已刪除該場勘欄位');
+    }
+
+    function getItemRecord(venue, itemId) {
+      if (!venue.items[itemId]) {
+        venue.items[itemId] = { text: '', photos: [], status: '' };
+      }
+      return venue.items[itemId];
+    }
+
+    function updateItemText(itemId, value) {
+      const v = getActiveVenue();
+      if (!v) return;
+      const rec = getItemRecord(v, itemId);
+      rec.text = value;
+      saveState();
+      updateProgress();
+    }
+
+    function setItemStatus(itemId, status) {
+      const v = getActiveVenue();
+      if (!v) return;
+      const rec = getItemRecord(v, itemId);
+      rec.status = rec.status === status ? '' : status;
+      saveState();
+      renderChecklist();
+    }
+
+    function handlePhotoUpload(itemId, event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const v = getActiveVenue();
+      if (!v) return;
+      const rec = getItemRecord(v, itemId);
+
+      let processedCount = 0;
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        compressImage(file, 960, 0.76, (dataUrl) => {
+          rec.photos.push({
+            id: generateId('img'),
+            dataUrl: dataUrl,
+            name: file.name
+          });
+          processedCount++;
+          if (processedCount === files.length) {
+            saveState();
+            renderChecklist();
+            showToast(`已成功新增 ${processedCount} 張現場照片`);
+          }
+        });
+      });
+      event.target.value = '';
+    }
+
+    function deletePhoto(itemId, photoId) {
+      const v = getActiveVenue();
+      if (!v) return;
+      const rec = getItemRecord(v, itemId);
+      rec.photos = rec.photos.filter(p => p.id !== photoId);
+      saveState();
+      renderChecklist();
+      showToast('已移除照片');
+    }
+
+    function compressImage(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+          callback(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateProgress() {
+      const v = getActiveVenue();
+      if (!v) return;
+      let total = 0;
+      let filled = 0;
+      (v.categories || []).forEach(cat => {
+        (cat.items || []).forEach(item => {
+          total++;
+          const rec = v.items[item.id];
+          if (rec && ((rec.text && rec.text.trim().length > 0) || (rec.photos && rec.photos.length > 0))) {
+            filled++;
+          }
+        });
+      });
+      const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${filled} / ${total} 項已記錄 (${pct}%)`;
+    }
+
+    function renderChecklist() {
+      const v = getActiveVenue();
+      const container = document.getElementById('checklistContainer');
+      if (!v) return;
+
+      let html = '';
+      (v.categories || []).forEach(cat => {
+        const visibleItems = (cat.items || []).filter(item => {
+          const rec = v.items[item.id];
+          const isFilled = rec && ((rec.text && rec.text.trim().length > 0) || (rec.photos && rec.photos.length > 0));
+          if (appState.checklistFilter === 'FILLED') return isFilled;
+          if (appState.checklistFilter === 'EMPTY') return !isFilled;
+          return true;
+        });
+
+        const itemsHtml = visibleItems.map(item => {
+          const rec = getItemRecord(v, item.id);
+          const hasContent = (rec.text && rec.text.trim().length > 0) || (rec.photos && rec.photos.length > 0);
+          const isEditingThis = editingItemId === item.id;
+
+          let cardBorder = 'border-cream-200 bg-white';
+          if (rec.status === 'good') cardBorder = 'border-emerald-300 bg-emerald-50/20';
+          else if (rec.status === 'warn') cardBorder = 'border-amber-300 bg-amber-50/25';
+          else if (hasContent) cardBorder = 'border-morandi-pink/60 bg-white';
+
+          const photosHtml = (rec.photos || []).map(p => `
+            <div class="relative group w-24 h-24 rounded-xl overflow-hidden border border-cream-200 bg-cream-100 shrink-0 shadow-sm">
+              <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" onclick="openLightbox('${p.dataUrl}', '${escapeHtml(item.label)}')" class="w-full h-full object-cover cursor-zoom-in transition transform group-hover:scale-105" />
+              <button onclick="deletePhoto('${item.id}', '${p.id}')" title="刪除照片" class="no-print absolute top-1 right-1 w-5 h-5 rounded-full bg-black/65 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-rose-600 text-xs">
+                &times;
+              </button>
+            </div>
+          `).join('');
+
+          const headerContent = isEditingThis ? `
+            <div class="flex-1 space-y-2 bg-cream-100/80 p-3 rounded-xl border border-morandi-pink/50">
+              <div>
+                <label class="block text-[10px] font-semibold text-ink-sub mb-0.5">欄位標題名稱</label>
+                <input type="text" id="editItemLabel_${item.id}" value="${escapeHtml(item.label)}" class="w-full text-sm font-bold px-2.5 py-1.5 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-ink-sub mb-0.5">檢核小提醒說明</label>
+                <input type="text" id="editItemHint_${item.id}" value="${escapeHtml(item.hint || '')}" class="w-full text-xs px-2.5 py-1.5 rounded-lg bg-white border border-cream-200 focus:border-morandi-pink focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="saveItemMeta('${cat.id}', '${item.id}')" class="px-3 py-1 text-xs font-medium rounded-lg bg-morandi-pinkDark text-white hover:bg-morandi-rose">儲存修改</button>
+                <button type="button" onclick="cancelEditItemMeta()" class="px-3 py-1 text-xs font-medium rounded-lg bg-white text-ink-sub border border-cream-200 hover:bg-cream-50">取消</button>
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-1 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="font-bold text-sm sm:text-base text-ink-main">${escapeHtml(item.label)}</h4>
+                ${hasContent ? '<span class="w-2 h-2 rounded-full bg-morandi-pinkDark inline-block" title="已記錄"></span>' : ''}
+              </div>
+              ${item.hint ? `<p class="text-xs text-ink-sub leading-relaxed">${escapeHtml(item.hint)}</p>` : ''}
+            </div>
+          `;
+
+          return `
+            <div class="rounded-xl border p-4 transition-all print-card ${cardBorder}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                ${headerContent}
+
+                <!-- Status Quick Tags & Edit/Delete Field Controls -->
+                <div class="flex items-center gap-1.5 shrink-0 no-print">
+                  <button type="button" onclick="setItemStatus('${item.id}', 'good')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                    rec.status === 'good'
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-cream-50 text-ink-sub border-cream-200 hover:border-emerald-400'
+                  }">✓ 滿意</button>
+                  <button type="button" onclick="setItemStatus('${item.id}', 'warn')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                    rec.status === 'warn'
+                      ? 'bg-amber-500 text-white border-amber-500'
+                      : 'bg-cream-50 text-ink-sub border-cream-200 hover:border-amber-400'
+                  }">! 需留意</button>
+                  <button type="button" onclick="startEditItemMeta('${item.id}')" title="編輯此欄位名稱與提醒" class="p-1.5 rounded-lg text-ink-sub hover:text-ink-main hover:bg-cream-100 border border-transparent hover:border-cream-200 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                  </button>
+                  <button type="button" onclick="deleteChecklistItem('${cat.id}', '${item.id}')" title="刪除此欄位" class="p-1.5 rounded-lg text-ink-sub hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Text Input Area -->
+              <textarea
+                oninput="updateItemText('${item.id}', this.value)"
+                rows="2"
+                placeholder="在此輸入現場詢問結果、尺寸數據或備註..."
+                class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-50/70 border border-cream-200 focus:bg-white focus:border-morandi-pink focus:outline-none transition leading-relaxed"
+              >${escapeHtml(rec.text || '')}</textarea>
+
+              <!-- Photo Upload & Thumbnails Row -->
+              <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                <label class="no-print cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-morandi-pinkLight/70 hover:bg-morandi-pinkLight text-morandi-pinkDark border border-morandi-pink/40 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span>上傳現場照片</span>
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload('${item.id}', event)" />
+                </label>
+
+                ${photosHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Show category header even if filter hides items when in ALL mode, so user can still add items or manage category
+        if (visibleItems.length === 0 && appState.checklistFilter !== 'ALL') {
+          return;
+        }
+
+        html += `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-cream-200">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-5 rounded-full bg-morandi-pinkDark"></span>
+                <h3 class="serif-title text-base sm:text-lg font-bold text-ink-main">${escapeHtml(cat.title)}</h3>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cream-200/80 text-ink-sub">${escapeHtml(cat.badge || '')}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 no-print">
+                <button type="button" onclick="addNewChecklistItem('${cat.id}')" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-morandi-pinkLight/80 hover:bg-morandi-pink/30 text-morandi-pinkDark border border-morandi-pink/40 transition flex items-center gap-1">
+                  <span>+ 新增欄位</span>
+                </button>
+                <button type="button" onclick="editCategory('${cat.id}')" title="修改分類名稱" class="p-1.5 rounded-lg text-ink-sub hover:text-ink-main hover:bg-cream-100 border border-transparent hover:border-cream-200 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                </button>
+                <button type="button" onclick="deleteCategory('${cat.id}')" title="刪除此分類" class="p-1.5 rounded-lg text-ink-sub hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-3.5">
+              ${itemsHtml || '<div class="text-xs text-ink-muted py-3 text-center bg-white/50 rounded-xl border border-dashed border-cream-200">此分類目前無欄位，請點擊右上方「+ 新增欄位」建立項目</div>'}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="text-center py-10 bg-white rounded-xl border border-cream-200">
+            <p class="text-sm text-ink-sub">目前篩選條件下沒有符合的項目</p>
+            <button onclick="setChecklistFilter('ALL')" class="mt-2 text-xs text-morandi-pinkDark underline">顯示全部項目</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateProgress();
+    }
+
+    function renderAllVenueContent() {
+      const v = getActiveVenue();
+      if (!v) return;
+
+      renderVenueTabs();
+      document.getElementById('venueNameInput').value = v.name || '';
+      document.getElementById('venueHallInput').value = v.hall || '';
+      document.getElementById('venueContactInput').value = v.contact || '';
+      document.getElementById('venueCapacityInput').value = v.capacity || '';
+      document.getElementById('venueDateStatusInput').value = v.dateStatus || '';
+      document.getElementById('venueSummaryNotes').value = v.summaryNotes || '';
+
+      renderVenueStars();
+      renderPackages();
+      renderChecklist();
+    }
+
+    // ==========================================
+    // 9. Compare Venues Modal
+    // ==========================================
+    function openCompareModal() {
+      const modal = document.getElementById('compareModal');
+      const body = document.getElementById('compareModalBody');
+
+      const venues = appState.venues;
+      const rows = [
+        { label: '心動評分', render: v => v.rating > 0 ? `<span class="text-amber-500 font-bold">${'★'.repeat(v.rating)}</span> (${v.rating}/5)` : '<span class="text-ink-muted">未評分</span>' },
+        { label: '廳別與容納桌數', render: v => `${escapeHtml(v.hall || '-')}<br><span class="text-ink-sub">${escapeHtml(v.capacity || '')}</span>` },
+        { label: '詢問檔期狀態', render: v => escapeHtml(v.dateStatus || '-') },
+        {
+          label: '婚宴專案與報價',
+          render: v => {
+            if (!v.packages || v.packages.length === 0) return '<span class="text-ink-muted">尚未填寫專案</span>';
+            return v.packages.map(p => `
+              <div class="mb-2.5 pb-2 border-b border-cream-200 last:border-b-0 last:mb-0 last:pb-0">
+                <div class="font-bold text-warmgold-dark">${escapeHtml(p.name || '未命名專案')}</div>
+                <div>桌價：${escapeHtml(p.tablePrice || '-')}</div>
+                <div>低消：${escapeHtml(p.minGuarantee || '-')}</div>
+                <div>戶外證婚：${escapeHtml(p.outdoorPrice || '-')}</div>
+                <div class="flex flex-wrap gap-1 mt-1">
+                  ${(p.includedItems || []).map(item => `<span class="px-1.5 py-0.5 text-[10px] rounded bg-warmgold-light text-warmgold-dark font-medium">${escapeHtml(item)}</span>`).join('')}
+                </div>
+              </div>
+            `).join('');
+          }
+        },
+        {
+          label: '戶外證婚與雨備',
+          render: v => {
+            const r1 = v.items['outdoor_space']?.text || '';
+            const r2 = v.items['rain_backup']?.text || '';
+            return r1 || r2 ? `<div><strong>場地：</strong>${escapeHtml(r1 || '-')}</div><div class="mt-1"><strong>雨備：</strong>${escapeHtml(r2 || '-')}</div>` : '<span class="text-ink-muted">尚未記錄</span>';
+          }
+        },
+        {
+          label: '新娘房廁所/電梯',
+          render: v => {
+            const t = v.items['bridal_toilet']?.text || '';
+            const e = v.items['private_elevator']?.text || '';
+            return t || e ? `<div><strong>廁所：</strong>${escapeHtml(t || '-')}</div><div class="mt-1"><strong>電梯：</strong>${escapeHtml(e || '-')}</div>` : '<span class="text-ink-muted">尚未記錄</span>';
+          }
+        },
+        {
+          label: '整體優缺點總結',
+          render: v => escapeHtml(v.summaryNotes || '-')
+        }
+      ];
+
+      let tableHtml = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-cream-100 border-b border-cream-200">
+              <th class="p-3 font-bold text-ink-main w-32 sticky left-0 bg-cream-100">比較項目</th>
+              ${venues.map(v => `<th class="p-3 font-bold text-ink-main min-w-[240px] border-l border-cream-200 serif-title text-sm">${escapeHtml(v.name || '未命名場地')}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-200 bg-white">
+            ${rows.map(row => `
+              <tr>
+                <td class="p-3 font-semibold text-ink-sub bg-cream-50/70 align-top sticky left-0">${row.label}</td>
+                ${venues.map(v => `<td class="p-3 text-ink-main align-top border-l border-cream-200 leading-relaxed">${row.render(v)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      body.innerHTML = tableHtml;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 10. Lightbox, Export/Import & Utilities
+    // ==========================================
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `婚禮場地場勘筆記_${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出備份檔案 (.json)，可傳送給另一半匯入查看');
+    }
+
+    function importData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.venues) && imported.venues.length > 0) {
+            imported.venues = imported.venues.map(migrateVenueData);
+            appState = imported;
+            if (!appState.activeVenueId) appState.activeVenueId = appState.venues[0].id;
+            saveState();
+            applyDateSectionState();
+            renderDates();
+            renderAllVenueContent();
+            showToast('成功匯入備份筆記！');
+          } else {
+            showToast('檔案格式不正確，請確認是否為本網頁匯出的 .json 檔');
+          }
+        } catch (err) {
+          showToast('讀取檔案失敗，請確認檔案是否損毀');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJsString(str) {
+      if (!str) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyDateSectionState();
+      setMonthFilter(appState.monthFilter || 'ALL');
+      setChecklistFilter(appState.checklistFilter || 'ALL');
+      renderAllVenueContent();
+      initFirebaseRealtimeSync();
+    });
+  </script>
+</body>
+</html>
